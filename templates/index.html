@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="badge">🚀 Deployed and running</span>
+  <h1>Hello from Sule</h1>
+  <p>Your app is live. If you can see this page on your server, the deployment worked.</p>
+  <div class="hero-actions">
+    <a class="button" href="{{ url_for('contact') }}">Send a message →</a>
+    <a class="button ghost" href="{{ url_for('about') }}">Learn more</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <div class="icon">⚡</div>
+    <h3>Lightweight</h3>
+    <p>A small Flask app with no database, so there's nothing extra to set up.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🛡️</div>
+    <h3>Production-ready</h3>
+    <p>Runs behind Gunicorn and Nginx, with secrets kept in an environment file.</p>
+  </div>
+  <div class="card">
+    <div class="icon">💚</div>
+    <h3>Health check</h3>
+    <p>Visit <code>/api/health</code> to confirm the server is responding.</p>
+  </div>
+</section>
+{% endblock %}

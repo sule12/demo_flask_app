@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block title %}About · MyApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>About</h1>
+  <p>A simple Flask app with no database, built to show a clean deployment.</p>
+</div>
+
+<div class="card">
+  <ul class="check-list">
+    <li>Page templates that share one base layout</li>
+    <li>A contact form with validation and flash messages</li>
+    <li>A JSON health check at <a href="{{ url_for('health') }}"><code>/api/health</code></a></li>
+    <li>A custom 404 page</li>
+    <li>Automatic dark mode and a layout that works on phones</li>
+  </ul>
+</div>
+{% endblock %}

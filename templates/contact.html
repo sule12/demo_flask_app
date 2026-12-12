@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Contact · MyApp{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1>Get in touch</h1>
+  <p>Leave a message and it will show up in the list.</p>
+</div>
+
+<div class="contact-grid">
+  <div class="card">
+    <h2>Send a message</h2>
+    <form method="post">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" maxlength="100" placeholder="Jane Doe" value="{{ name or '' }}" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Write your message…" required>{{ message or '' }}</textarea>
+      </div>
+      <button class="button" type="submit">Send message ✉️</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Recent messages</h2>
+    {% if recent %}
+      <ul class="messages">
+        {% for m in recent %}
+          <li class="message">
+            <div class="avatar">{{ m.name[0] | upper }}</div>
+            <div class="message-body">
+              <div class="message-meta">
+                <strong>{{ m.name }}</strong>
+                <span class="time">{{ m.time }}</span>
+              </div>
+              <p>{{ m.message }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">No messages yet. Be the first! 👋</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
